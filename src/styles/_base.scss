@@ -1,0 +1,118 @@
+// Reset and base element styles.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-family);
+  font-size: var(--fs-body);
+  font-weight: var(--font-regular);
+  line-height: var(--lh-body);
+  color: var(--text-color);
+  background: var(--page-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+// ---- Typography ----
+h1,
+h2,
+h3,
+h4 {
+  line-height: var(--lh-heading);
+  font-weight: var(--font-bold);
+  overflow-wrap: break-word;
+}
+
+// Page and section titles take the heading color (red on light backgrounds).
+h1,
+h2 {
+  color: var(--heading-color);
+}
+
+h1 {
+  font-size: var(--fs-h1);
+}
+
+h2 {
+  font-size: var(--fs-h2);
+}
+
+h3 {
+  font-size: var(--fs-h3);
+}
+
+h4 {
+  font-size: var(--fs-body);
+}
+
+p,
+li {
+  overflow-wrap: break-word;
+}
+
+strong,
+b {
+  font-weight: var(--font-bold);
+}
+
+small {
+  font-size: var(--fs-small);
+}
+
+// ---- Links ----
+a {
+  color: var(--link-color);
+  text-underline-offset: 0.15em;
+  transition: color var(--transition);
+
+  &:hover {
+    color: var(--link-hover-color);
+  }
+}
+
+// ---- Focus (keyboard users) ----
+:focus-visible {
+  outline: 3px solid var(--focus-color);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+// ---- Reduced motion ----
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

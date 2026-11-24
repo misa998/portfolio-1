@@ -1,0 +1,96 @@
+@use 'breakpoints' as bp;
+
+// Layout building blocks: container, sections, grid, stack, cluster.
+
+.container {
+  width: 100%;
+  max-width: calc(var(--container-max) + 2 * var(--gutter));
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+
+  &--medium {
+    max-width: calc(var(--container-medium) + 2 * var(--gutter));
+  }
+
+  &--narrow {
+    max-width: calc(var(--container-narrow) + 2 * var(--gutter));
+  }
+}
+
+// ---- Sections ----
+// Each variant sets the semantic color variables, so headings, links,
+// buttons and focus rings inside it adapt automatically.
+
+.section {
+  padding-block: var(--section-padding);
+  background: var(--section-bg, transparent);
+  color: var(--text-color);
+
+  &__header {
+    max-width: var(--container-narrow);
+    margin-bottom: var(--space-6);
+
+    > * + * {
+      margin-top: var(--space-3);
+    }
+  }
+
+  &--center &__header {
+    margin-inline: auto;
+    text-align: center;
+  }
+}
+
+// ---- Grid ----
+// Responsive without media queries: as many columns as fit, each at least --grid-min wide.
+.grid {
+  --grid-min: 280px;
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--grid-min)), 1fr));
+  gap: var(--grid-gap, var(--space-5));
+
+  &--small {
+    --grid-min: 160px; // logos, small tiles
+  }
+
+  &--large {
+    --grid-min: 360px;
+  }
+}
+
+// ---- Stack: vertical spacing between children ----
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, var(--space-4));
+
+  &--sm {
+    --stack-gap: var(--space-2);
+  }
+
+  &--lg {
+    --stack-gap: var(--space-6);
+  }
+}
+
+// ---- Cluster: horizontal group that wraps (buttons, tags) ----
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cluster-gap, var(--space-3));
+}
+
+// ---- Split: two equal columns (text + image) from tablets up, stacked on phones ----
+// <div class="container split"><div>text</div><div class="media-frame">...</div></div>
+.split {
+  display: grid;
+  align-items: center;
+  gap: var(--space-6);
+
+  @include bp.up(md) {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-8);
+  }
+}

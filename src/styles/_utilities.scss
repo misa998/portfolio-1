@@ -1,0 +1,109 @@
+// Small single-purpose helpers.
+
+.lead {
+  font-size: var(--fs-lead);
+}
+
+.eyebrow {
+  color: var(--color-red-strong);
+  font-size: var(--fs-small);
+  font-weight: var(--font-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+// Long-form text rendered from Markdown.
+.prose {
+  font-size: var(--fs-lead);
+  line-height: 1.7;
+
+  > * + * {
+    margin-top: 1em;
+  }
+
+  ul,
+  ol {
+    padding-left: 1.4em;
+  }
+
+  li + li {
+    margin-top: 0.35em;
+  }
+
+  a {
+    font-weight: var(--font-semibold);
+  }
+}
+
+// Legal text (privacy policy): normal text size, compact bold section headings.
+.prose--legal {
+  font-size: var(--fs-body);
+
+  h2 {
+    margin-top: 2em;
+    color: var(--color-ink);
+    font-size: var(--fs-h4);
+  }
+
+  h2 + * {
+    margin-top: 0.5em;
+  }
+}
+
+// Removes list bullets and indentation (lists used for layout, e.g. card grids).
+.list-reset {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.text-small {
+  font-size: var(--fs-small);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-center {
+  text-align: center;
+}
+
+.text-bold {
+  font-weight: var(--font-bold);
+}
+
+.text-italic {
+  font-style: italic;
+}
+
+// Hidden visually, still read by screen readers.
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// "Skip to content" link, visible only when focused with the keyboard.
+.skip-link {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1000;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-blue);
+  color: var(--color-white);
+  border-radius: var(--radius);
+  transform: translateY(-200%);
+
+  &:focus {
+    transform: none;
+    color: var(--color-white);
+  }
+}
