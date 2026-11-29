@@ -1,0 +1,35 @@
+<!-- <header class="header"> -->
+    <div class="container header">
+        <a href="#home" class="logo">LOGO</a>
+
+        <nav class="nav-desktop">
+            <ul>
+                @for (link of links; track link.id) {
+                <li>
+                    <a [href]="'#' + link.id">{{ link.label }}</a>
+                </li>
+                }
+            </ul>
+        </nav>
+
+        <div class="actions">
+            <a class="btn btn--primary action-call" href="#contact">GET A QUOTE</a>
+        </div>
+    </div>
+
+
+    <div class="panel"><hr class="rule" /></div>
+
+    <!-- Mobile / tablet navigation -->
+    <!-- @if (menuOpen()) {
+    <nav id="mobile-menu" class="nav-mobile">
+        <ul class="container">
+            @for (item of links; track item.id) {
+            <li>
+                <a href="'#' + item.id" routerLinkActive="active">{{ item.label }}</a>
+            </li>
+            }
+        </ul>
+    </nav> 
+    }-->
+<!-- </header> -->
