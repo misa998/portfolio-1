@@ -4,15 +4,13 @@
   font-size: var(--fs-lead);
 }
 
+// Small red capitals above a title: "ВЕСТИ", or a date on an article.
 .eyebrow {
-  color: var(--color-red-strong);
   font-size: var(--fs-small);
-  font-weight: var(--font-bold);
-  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-// Long-form text rendered from Markdown.
+// Long-form text rendered from Markdown (news articles).
 .prose {
   font-size: var(--fs-lead);
   line-height: 1.7;

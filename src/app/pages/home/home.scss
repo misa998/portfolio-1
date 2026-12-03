@@ -1,0 +1,175 @@
+@use '../../../styles/breakpoints' as bp;
+
+.hero-actions {
+    margin-top: var(--space-2);
+}
+
+.page-intro {
+    padding-block: var(--space-7);
+
+    &__inner {
+        display: grid;
+        align-items: center;
+        gap: var(--space-6);
+
+        @include bp.up(md) {
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-8);
+        }
+    }
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        gap: var(--space-4);
+    }
+
+    // Rounded frame; the image fills it and is cropped to the frame's shape.
+    &__media {
+        position: relative;
+        aspect-ratio: var(--media-ratio, 3 / 2);
+        overflow: hidden;
+
+        width: 100%;
+        max-width: 560px;
+        justify-self: center;
+        // border-radius: var(--radius-lg);
+        // box-shadow: var(--shadow-md);
+
+        img {
+            object-fit: contain;
+        }
+    }
+}
+
+.action-call {
+  display: inline-block;
+  padding: 10px 20px;
+  border-radius: 24px;
+  text-decoration: none;
+
+  @include bp.down(sm) {
+    min-height: 40px;
+    padding: var(--space-2) var(--space-4);
+  }
+
+  &--light {
+    background-color: white;
+    color: var(--color-ink);
+  }
+
+  &--dark {
+    background-color: var(--color-ink);
+    color: var(--color-beige);
+  }
+}
+
+.bubbles {
+  position: relative;      // children are positioned relative to this box
+  width: 100%;
+  max-width: 460px;
+  aspect-ratio: 5 / 4;     // height follows width, so the layout scales
+  container-type: inline-size; // lets text scale with the box (cqw units)
+}
+
+.bubble {
+  position: absolute;
+  aspect-ratio: 1;         // always a perfect circle
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+
+  &__icon {
+    width: 7cqw;
+    opacity: 0.4;
+    margin-bottom: 1cqw;
+  }
+
+  &__name {
+    font-size: 2.6cqw;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  &__value {
+    font-size: 9cqw;
+    line-height: 1;
+  }
+
+  &--dark  { background: var(--color-ink); color: #fff; z-index: 1; }
+  &--light { background: #fff; color: var(--color-ink); z-index: 2; }
+
+  // positions (% of the container width/height)
+  &--main  { width: 46%; left: 34%; top: 35%; }
+  &--left  { width: 36%; left: 7%;  top: 13%; }
+  &--right { width: 26%; left: 63%; top: 17%; }
+
+  &--right .bubble__value { font-size: 7cqw; }
+}
+
+.section {
+  padding-block: var(--space-7);
+
+  &__head {
+    display: grid;
+    gap: var(--space-2);
+    margin-bottom: var(--space-6);
+  }
+
+  &__title {
+    margin: 0;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-5);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border-radius: 16px;
+  text-align: center;
+
+  &__body {
+    flex: 1;   // pushes the footer down, so footers line up across cards
+    display: grid;
+    align-content: start;
+    gap: var(--space-3);
+    padding: var(--space-6) var(--space-4);
+  }
+
+  &__title {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 400;
+    text-transform: uppercase;
+  }
+
+  &__text {
+    margin: 0;
+  }
+
+  &__footer {
+    border-top: 1px solid var(--color-beige);
+    padding: var(--space-3) var(--space-4);
+    text-align: end;
+  }
+
+  &__link {
+    color: var(--color-ink);
+    font-weight: var(--font-semibold);
+    text-decoration: none;
+    text-transform: uppercase;
+
+    &:hover { text-decoration: underline; }
+  }
+}

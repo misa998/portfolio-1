@@ -1,0 +1,72 @@
+<!-- Hero -->
+<section id="home" class="page-intro" style="padding-bottom: 0px">
+    <div class="container page-intro__inner">
+        <div class="page-intro__text">
+            <h1>Hi, this is my portfolio page.</h1>
+            <div class="cluster hero-actions">
+                <a class="action-call action-call--light" href="#download">DOWNLOAD CV</a>
+            </div>
+        </div>
+        <div class="page-intro__media">
+            <img alt="Intro image" ngSrc="images/company-logo-full.png" fill priority />
+        </div>
+    </div>
+</section>
+<div class="panel">
+    <hr class="rule" />
+</div>
+
+<section id="about" class="page-intro">
+    <div class="container page-intro__inner">
+        <div class="bubbles">
+            @for (s of stats; track s.name) {
+            <div class="bubble bubble--{{ s.variant }} bubble--{{ s.pos }}">
+                <img class="bubble__icon" [src]="s.icon" alt="" />
+                <span class="bubble__name">{{ s.name }}</span>
+                <span class="bubble__value">{{ s.value }}</span>
+            </div>
+            }
+        </div>
+
+        <div class="page-intro__text">
+            <p class="eyebrow">ABOUT ME</p>
+            <h2>CREATIVE AND INNOVATIVE DESIGN</h2>
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi massa est, volutpat eu congue eu,
+                scelerisque non nibh. Pellentesque scelerisque felis dictum nibh sodales congue. Integer rhoncus in
+                lorem vulputate porttitor. Donec et condimentum lacus. Suspendisse viverra leo orci, et maximus felis
+                elementum a. Aliquam ac iaculis lectus.</p>
+            <div class="cluster hero-actions">
+                <a class="action-call action-call--dark" href="#contact">CONTACT ME</a>
+            </div>
+        </div>
+    </div>
+</section>
+<div class="panel">
+    <hr class="rule" />
+</div>
+
+<section id="services" class="section">
+    <div class="container">
+        <header class="section__head">
+            <p class="eyebrow">SERVICES</p>
+            <h2 class="section__title">WHAT I DO</h2>
+        </header>
+
+        <div class="cards">
+            @for (s of services; track s.title) {
+            <article class="card">
+                <div class="card__body">
+                    <h3 class="card__title">{{ s.title }}</h3>
+                    <p class="card__text">{{ s.text }}</p>
+                </div>
+                <footer class="card__footer">
+                    <a class="card__link" [href]="s.link">Read more</a>
+                </footer>
+            </article>
+            }
+        </div>
+    </div>
+</section>
+<div class="panel">
+    <hr class="rule" />
+</div>
