@@ -1,27 +1,20 @@
 :root {
-  // ---- Brand palette (raw colors) ----
-  --color-blue: #235384;
-  --color-blue-dark: #1b4268;
-  --color-red: #dc3d37;
-  --color-red-strong: #c8342e;
-  --color-red-stronger: #b92f2a;
-  --color-green: #477157;
-  --color-light: #f2f7fd;
-  --color-white: #ffffff;
-  --color-ink: #1a1a1a;
-  --color-ink-muted: #4b5563;
-  --color-border: #d6e0ec;
+  // ---- Palette (raw colors – use only in this file) ----
   --color-beige: #dad3c8;
   --color-black: #000000;
+  --color-ink: #1a1a1a; // softer black for text
+  --color-white: #ffffff;
+  --color-error: #b3261e; // only for validation messages
 
-  // ---- Semantic colors ----
+  // ---- Semantic colors (use these in components) ----
   --page-bg: var(--color-beige);
   --text-color: var(--color-black);
-  --text-muted: var(--color-ink);
+  --text-muted: rgb(0 0 0 / 60%);
   --heading-color: var(--color-black);
   --link-color: var(--color-ink);
-  --link-hover-color: var(--color-ink-muted);
-  --focus-color: var(--color-ink);
+  --link-hover-color: var(--color-black);
+  --focus-color: var(--color-black);
+  --line-color: var(--color-black);
 
   --btn-primary-bg: var(--color-black);
   --btn-primary-bg-hover: var(--color-ink);
