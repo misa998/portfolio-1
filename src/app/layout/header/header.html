@@ -1,8 +1,9 @@
-<!-- <header class="header"> -->
+<header>
     <div class="container header">
-        <a href="#home" class="logo">LOGO</a>
+        <a href="#home" class="logo" (click)="close()">LOGO</a>
 
-        <nav class="nav-desktop">
+        <!-- Desktop navigation (hidden below lg) -->
+        <nav class="nav-desktop" aria-label="Main">
             <ul>
                 @for (link of links; track link.id) {
                 <li>
@@ -13,23 +14,34 @@
         </nav>
 
         <div class="actions">
-            <a class="action-call action-call--dark" href="#contact">GET A QUOTE</a>
+            <a class="action-call action-call--dark action-quote" href="#contact">GET A QUOTE</a>
+
+            <!-- Hamburger (visible below lg) -->
+            <button type="button" class="burger" [class.burger--open]="menuOpen()" (click)="toggle()"
+                [attr.aria-expanded]="menuOpen()" aria-controls="mobile-menu"
+                [attr.aria-label]="menuOpen() ? 'Close menu' : 'Open menu'">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
         </div>
     </div>
 
-
-    <div class="panel"><hr class="rule" /></div>
-
     <!-- Mobile / tablet navigation -->
-    <!-- @if (menuOpen()) {
-    <nav id="mobile-menu" class="nav-mobile">
+    @if (menuOpen()) {
+    <nav id="mobile-menu" class="nav-mobile" aria-label="Mobile">
         <ul class="container">
-            @for (item of links; track item.id) {
+            @for (link of links; track link.id) {
             <li>
-                <a href="'#' + item.id" routerLinkActive="active">{{ item.label }}</a>
+                <a [href]="'#' + link.id" (click)="close()">{{ link.label }}</a>
             </li>
             }
+            <li class="nav-mobile__cta">
+                <a class="action-call action-call--dark" href="#contact" (click)="close()">GET A QUOTE</a>
+            </li>
         </ul>
-    </nav> 
-    }-->
-<!-- </header> -->
+    </nav>
+    }
+
+    <div class="panel"><hr class="rule" /></div>
+</header>

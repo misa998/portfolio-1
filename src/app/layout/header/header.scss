@@ -83,3 +83,93 @@
     align-items: center;
     gap: var(--space-3);
 }
+
+// On phones the header is too narrow for the button: it moves into the menu.
+.action-quote {
+    @include bp.down(sm) {
+        display: none;
+    }
+}
+
+// ---------- Hamburger button ----------
+.burger {
+    display: grid;
+    place-content: center;
+    gap: 5px;
+    width: 44px; // 44px = comfortable touch target
+    height: 44px;
+    padding: 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    @include bp.up(lg) {
+        display: none;
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--focus-color);
+        outline-offset: 2px;
+    }
+
+    // the three lines
+    span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--color-black);
+        transition: transform var(--transition), opacity var(--transition);
+    }
+
+    // open: top and bottom lines rotate into an X, middle fades out
+    &--open {
+        span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        span:nth-child(2) { opacity: 0; }
+        span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+    }
+}
+
+// ---------- Mobile menu ----------
+.nav-mobile {
+    background-color: var(--color-beige);
+    animation: menu-in 200ms ease;
+
+    @include bp.up(lg) {
+        display: none; // never shown on desktop, even if left open
+    }
+
+    ul {
+        display: grid;
+        padding-block: var(--space-4);
+        list-style: none;
+    }
+
+    li:not(.nav-mobile__cta) {
+        border-top: 1px solid var(--line-color);
+    }
+
+    a:not(.action-call) {
+        display: block;
+        padding-block: var(--space-4);
+        color: var(--color-ink);
+        font-size: var(--fs-h3);
+        text-decoration: none;
+
+        &:hover { opacity: 0.6; }
+    }
+
+    &__cta {
+        padding-top: var(--space-4);
+        border-top: 1px solid var(--line-color);
+
+        .action-call {
+            display: block;
+            text-align: center;
+        }
+    }
+}
+
+@keyframes menu-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: none; }
+}
