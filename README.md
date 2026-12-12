@@ -1,59 +1,101 @@
-# Portfolio1
+# Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.8.
+A single-page portfolio website built with **Angular 22** and **TypeScript**, created as a hands-on project for learning modern Angular.
+All content is placeholder (lorem ipsum) data.
 
-## Development server
+![Portfolio screenshot](docs/Portfolio1%20screenshot.png)
 
-To start a local development server, run:
+## Features
+
+- **Single-page layout** – the header links smoothly scroll to sections: Home, About, Services, Contact
+- **Responsive design** – works on phones, tablets and desktops
+- **Mobile hamburger menu** – animated icon, closes on link click or `Escape`
+- **Hero section** – headline, subtitle, call-to-action buttons and quick facts
+- **About section** – overlapping "bubble" stats for social platforms
+- **Services** – responsive card grid rendered from typed data
+- **Contact form** – Reactive Forms with validation and error messages
+- **Footer** – inverted closing call to action, socials and "back to top"
+- **Accessible** – semantic HTML, labelled form fields, `aria` attributes, visible focus states
+
+## Design
+
+| | |
+|---|---|
+| Background | `#dad3c8` (beige) |
+| Font | [Agdasima](https://fonts.google.com/specimen/Agdasima) |
+| Primary button | black |
+| Secondary button | white |
+| Buttons | always uppercase |
+| Dividers | thin black lines, as wide as the content (not the page) |
+
+## Angular concepts practised
+
+- Standalone components and component `imports`
+- Signals: `signal()`, `.set()`, `.update()`
+- Signal inputs: `input()`
+- Built-in control flow: `@if`, `@for … track`
+- Property, attribute, class and event binding
+- Reactive Forms: `FormGroup`, `FormControl`, `Validators`
+- Lazy-loaded routes with `loadComponent`
+- `NgOptimizedImage` (`ngSrc`)
+- Host listeners via the `host` metadata
+- Global vs. component-scoped SCSS, design tokens with CSS variables
+
+## Tech stack
+
+- [Angular](https://angular.dev) 22
+- TypeScript
+- SCSS
+
+## Getting started
+
+**Requirements:** [Node.js](https://nodejs.org) (LTS) and npm.
 
 ```bash
-ng serve
+# install dependencies
+npm install
+
+# start the dev server at http://localhost:4200
+npm start
+
+# production build (output in dist/)
+npm run build
+
+# run unit tests
+npm test
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Project structure
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
+```
+src/
+├── app/
+│   ├── layout/
+│   │   ├── header/        # logo, navigation, hamburger menu
+│   │   └── footer/        # closing call to action, socials, copyright
+│   ├── pages/
+│   │   └── home/          # all page sections + contact form
+│   ├── app.routes.ts      # routes (home is lazy-loaded)
+│   └── app.ts             # root component
+├── styles/
+│   ├── _tokens.scss       # colors, spacing, typography (CSS variables)
+│   ├── _base.scss         # reset and base element styles
+│   ├── _layout.scss       # container and layout helpers
+│   ├── _components.scss   # shared buttons, cards, sections, form fields
+│   ├── _utilities.scss    # small helper classes
+│   └── _breakpoints.scss  # responsive breakpoint mixins
+└── styles.scss            # imports all global style partials
+public/                    # static files (images, icons, favicon)
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+## Roadmap
 
-```bash
-ng generate --help
-```
+- [ ] Portfolio section with category filter (`computed()` signals)
+- [ ] FAQ accordion
+- [ ] Highlight the active nav link while scrolling (`IntersectionObserver`)
+- [ ] Downloadable CV
+- [ ] Extract a reusable `Button` component
 
-## Building
+## License
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+This project is for learning purposes. Feel free to use it as inspiration.
