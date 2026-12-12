@@ -1,117 +1,117 @@
 @use '../../../styles/breakpoints' as bp;
 
 .hero-actions {
-    margin-top: var(--space-2);
+  margin-top: var(--space-2);
 }
 
 // ---------- Hero ----------
 .hero {
-    padding-block: var(--space-8) var(--space-7);
+  padding-block: var(--space-8) var(--space-7);
 
-    &__text {
-        display: flex;
-        flex-direction: column;
-        align-items: flex-start;
+  &__text {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  &__eyebrow {
+    margin-bottom: var(--space-4);
+    letter-spacing: 0.15em;
+    opacity: 0.7;
+  }
+
+  // The one big focal point of the page
+  &__title {
+    font-size: clamp(2.75rem, 1.5rem + 5vw, 5.5rem); // 44 -> 88px
+    font-weight: var(--font-regular);
+    line-height: 0.95;
+    letter-spacing: -0.01em;
+  }
+
+  &__subtitle {
+    max-width: 42ch; // short lines read more easily
+    margin-top: var(--space-5);
+    font-size: var(--fs-lead);
+    opacity: 0.75;
+  }
+
+  &__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  // Small facts row under a thin line
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4) var(--space-6);
+    width: 100%;
+    margin-top: var(--space-7);
+    padding: var(--space-5) 0 0;
+    border-top: 1px solid var(--line-color);
+    list-style: none;
+    font-size: var(--fs-small);
+
+    strong {
+      display: block;
+      font-size: var(--fs-h2);
+      font-weight: var(--font-regular);
+      line-height: 1.1;
     }
-
-    &__eyebrow {
-        margin-bottom: var(--space-4);
-        letter-spacing: 0.15em;
-        opacity: 0.7;
-    }
-
-    // The one big focal point of the page
-    &__title {
-        font-size: clamp(2.75rem, 1.5rem + 5vw, 5.5rem); // 44 -> 88px
-        font-weight: var(--font-regular);
-        line-height: 0.95;
-        letter-spacing: -0.01em;
-    }
-
-    &__subtitle {
-        max-width: 42ch; // short lines read more easily
-        margin-top: var(--space-5);
-        font-size: var(--fs-lead);
-        opacity: 0.75;
-    }
-
-    &__actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-3);
-        margin-top: var(--space-6);
-    }
-
-    // Small facts row under a thin line
-    &__meta {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-4) var(--space-6);
-        width: 100%;
-        margin-top: var(--space-7);
-        padding: var(--space-5) 0 0;
-        border-top: 1px solid var(--line-color);
-        list-style: none;
-        font-size: var(--fs-small);
-
-        strong {
-            display: block;
-            font-size: var(--fs-h2);
-            font-weight: var(--font-regular);
-            line-height: 1.1;
-        }
-    }
+  }
 }
 
 .page-intro {
-    padding-block: var(--space-7);
+  padding-block: var(--space-7);
 
-    &__inner {
-        display: grid;
-        align-items: center;
-        gap: var(--space-6);
+  &__inner {
+    display: grid;
+    align-items: center;
+    gap: var(--space-6);
 
-        @include bp.up(md) {
-            grid-template-columns: 1fr 1fr;
-            gap: var(--space-8);
-        }
+    @include bp.up(md) {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-8);
     }
+  }
 
-    &__text {
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-4);
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  // Rounded frame; the image fills it and is cropped to the frame's shape.
+  &__media {
+    position: relative;
+    aspect-ratio: var(--media-ratio, 3 / 2);
+    overflow: hidden;
+
+    width: 100%;
+    max-width: 560px;
+    justify-self: center;
+    // border-radius: var(--radius-lg);
+    // box-shadow: var(--shadow-md);
+
+    img {
+      object-fit: contain;
     }
-
-    // Rounded frame; the image fills it and is cropped to the frame's shape.
-    &__media {
-        position: relative;
-        aspect-ratio: var(--media-ratio, 3 / 2);
-        overflow: hidden;
-
-        width: 100%;
-        max-width: 560px;
-        justify-self: center;
-        // border-radius: var(--radius-lg);
-        // box-shadow: var(--shadow-md);
-
-        img {
-            object-fit: contain;
-        }
-    }
+  }
 }
 
 .bubbles {
-  position: relative;      // children are positioned relative to this box
+  position: relative; // children are positioned relative to this box
   width: 100%;
   max-width: 460px;
-  aspect-ratio: 5 / 4;     // height follows width, so the layout scales
+  aspect-ratio: 5 / 4; // height follows width, so the layout scales
   container-type: inline-size; // lets text scale with the box (cqw units)
 }
 
 .bubble {
   position: absolute;
-  aspect-ratio: 1;         // always a perfect circle
+  aspect-ratio: 1; // always a perfect circle
   border-radius: 50%;
   display: flex;
   flex-direction: column;
@@ -136,15 +136,40 @@
     line-height: 1;
   }
 
-  &--dark  { background: var(--color-ink); color: #fff; z-index: 1; }
-  &--light { background: #fff; color: var(--color-ink); z-index: 2; }
+  &--dark {
+    background: var(--color-ink);
+    color: #fff;
+    z-index: 1;
+  }
+
+  &--light {
+    background: #fff;
+    color: var(--color-ink);
+    z-index: 2;
+  }
 
   // positions (% of the container width/height)
-  &--main  { width: 46%; left: 34%; top: 35%; }
-  &--left  { width: 36%; left: 7%;  top: 13%; }
-  &--right { width: 26%; left: 63%; top: 17%; }
+  &--main {
+    width: 46%;
+    left: 34%;
+    top: 35%;
+  }
 
-  &--right .bubble__value { font-size: 7cqw; }
+  &--left {
+    width: 36%;
+    left: 7%;
+    top: 13%;
+  }
+
+  &--right {
+    width: 26%;
+    left: 63%;
+    top: 17%;
+  }
+
+  &--right .bubble__value {
+    font-size: 7cqw;
+  }
 }
 
 // ---------- Contact ----------
@@ -158,8 +183,15 @@
     align-items: start;
 
     // zig-zag: info is first in the HTML but sits in the right column
-    &__info { grid-column: 2; grid-row: 1; }
-    .form   { grid-column: 1; grid-row: 1; }
+    &__info {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .form {
+      grid-column: 1;
+      grid-row: 1;
+    }
   }
 
   &__lead {
@@ -192,8 +224,9 @@
       color: var(--color-ink);
       text-decoration: none;
 
-      &:hover { text-decoration: underline; }
+      &:hover {
+        text-decoration: underline;
+      }
     }
   }
 }
-
