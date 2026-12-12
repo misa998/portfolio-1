@@ -1,0 +1,69 @@
+@use '../../../styles/breakpoints' as bp;
+
+// Inverted block: black background, beige text, beige lines.
+.footer {
+  margin-top: var(--space-8);
+  background: var(--color-black);
+  color: var(--color-beige);
+
+  // :not(.action-call): `.footer a` is more specific than `.action-call--light`,
+  // so without it the button text would turn beige on white.
+  a:not(.action-call) {
+    color: inherit;
+    text-decoration: none;
+    transition: opacity var(--transition);
+
+    &:hover { opacity: 0.6; }
+  }
+
+  // 1. Big closing line + button
+  &__cta {
+    display: grid;
+    gap: var(--space-6);
+    padding-block: var(--space-8) var(--space-7);
+
+    @include bp.up(md) {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+    }
+
+    .action-call {
+      justify-self: start;
+    }
+  }
+
+  &__title {
+    font-size: clamp(2.25rem, 1.5rem + 3.5vw, 4rem); // 36 -> 64px
+    line-height: 1.05;
+  }
+
+  // Shared row: thin beige line on top, items spread apart
+  &__row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-4);
+    padding-block: var(--space-5);
+    border-top: 1px solid rgb(218 211 200 / 30%); // beige at 30%
+  }
+
+  // 2. Medium: email and socials
+  &__email {
+    font-size: var(--fs-h3);
+  }
+
+  &__socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+    padding: 0;
+    list-style: none;
+  }
+
+  // 3. Small: bottom bar
+  &__bottom {
+    font-size: var(--fs-small);
+    opacity: 0.6;
+  }
+}

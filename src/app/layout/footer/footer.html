@@ -1,0 +1,29 @@
+<footer class="footer">
+    <div class="container">
+        <!-- 1. Closing call to action: the one big element -->
+        <div class="footer__cta">
+            <p class="footer__title">
+                HAVE A PROJECT IN MIND?<br />
+                LET'S WORK TOGETHER.
+            </p>
+            <a class="action-call action-call--light" href="#contact">GET IN TOUCH</a>
+        </div>
+
+        <!-- 2. Contact and socials: medium -->
+        <div class="footer__row">
+            <a class="footer__email" [href]="'mailto:' + email">{{ email }}</a>
+
+            <ul class="footer__socials">
+                @for (s of socials; track s.label) {
+                <li><a [href]="s.href" target="_blank" rel="noopener">{{ s.label }}</a></li>
+                }
+            </ul>
+        </div>
+
+        <!-- 3. Bottom bar: small -->
+        <div class="footer__row footer__bottom">
+            <p>© {{ year }} LOREM IPSUM</p>
+            <a href="#home">BACK TO TOP ↑</a>
+        </div>
+    </div>
+</footer>
