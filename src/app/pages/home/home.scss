@@ -4,6 +4,65 @@
     margin-top: var(--space-2);
 }
 
+// ---------- Hero ----------
+.hero {
+    padding-block: var(--space-8) var(--space-7);
+
+    &__text {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    &__eyebrow {
+        margin-bottom: var(--space-4);
+        letter-spacing: 0.15em;
+        opacity: 0.7;
+    }
+
+    // The one big focal point of the page
+    &__title {
+        font-size: clamp(2.75rem, 1.5rem + 5vw, 5.5rem); // 44 -> 88px
+        font-weight: var(--font-regular);
+        line-height: 0.95;
+        letter-spacing: -0.01em;
+    }
+
+    &__subtitle {
+        max-width: 42ch; // short lines read more easily
+        margin-top: var(--space-5);
+        font-size: var(--fs-lead);
+        opacity: 0.75;
+    }
+
+    &__actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-3);
+        margin-top: var(--space-6);
+    }
+
+    // Small facts row under a thin line
+    &__meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-4) var(--space-6);
+        width: 100%;
+        margin-top: var(--space-7);
+        padding: var(--space-5) 0 0;
+        border-top: 1px solid var(--line-color);
+        list-style: none;
+        font-size: var(--fs-small);
+
+        strong {
+            display: block;
+            font-size: var(--fs-h2);
+            font-weight: var(--font-regular);
+            line-height: 1.1;
+        }
+    }
+}
+
 .page-intro {
     padding-block: var(--space-7);
 
