@@ -70,3 +70,73 @@
 <div class="panel">
     <hr class="rule" />
 </div>
+
+<section id="contact" class="section">
+    <div class="container contact">
+        <!-- Info comes first in the HTML (read first on mobile / by screen readers),
+             CSS moves it to the right column on desktop for the zig-zag. -->
+        <div class="contact__info">
+            <header class="section__head">
+                <p class="eyebrow">CONTACT</p>
+                <h2 class="section__title">GET IN TOUCH</h2>
+            </header>
+            <p class="contact__lead">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi massa est,
+                volutpat eu congue eu, scelerisque non nibh.</p>
+
+            <dl class="contact__list">
+                @for (c of contacts; track c.label) {
+                <div class="contact__item">
+                    <dt>{{ c.label }}</dt>
+                    <dd><a [href]="c.href">{{ c.value }}</a></dd>
+                </div>
+                }
+            </dl>
+        </div>
+
+        <form class="form" [formGroup]="profileForm" (ngSubmit)="submit()" novalidate>
+            <div class="form__row">
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" type="text" autocomplete="name" formControlName="name" />
+                    @if (profileForm.controls.name.touched && profileForm.controls.name.invalid) {
+                    <small class="field__error">Please enter your name.</small>
+                    }
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" type="email" autocomplete="email" formControlName="email" />
+                    @if (profileForm.controls.email.touched && profileForm.controls.email.invalid) {
+                    <small class="field__error">Please enter a valid email.</small>
+                    }
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="messageBox">Message</label>
+                <textarea id="messageBox" rows="5" formControlName="messageBox"></textarea>
+                @if (profileForm.controls.messageBox.touched && profileForm.controls.messageBox.invalid) {
+                <small class="field__error">Message must be at least 10 characters.</small>
+                }
+            </div>
+
+            <label class="checkbox">
+                <input type="checkbox" formControlName="consent" />
+                <span>I agree with the Terms and Conditions.</span>
+            </label>
+            @if (profileForm.controls.consent.touched && profileForm.controls.consent.invalid) {
+            <small class="field__error">Please accept the terms.</small>
+            }
+
+            <div class="form__actions">
+                <button type="submit" class="action-call action-call--dark">SEND MESSAGE</button>
+                @if (sent()) {
+                <p class="form__success" role="status">Thanks! I'll get back to you soon.</p>
+                }
+            </div>
+        </form>
+    </div>
+</section>
+<div class="panel">
+    <hr class="rule" />
+</div>
